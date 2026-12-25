@@ -10,6 +10,8 @@
   const curseur = etiquette.querySelector('input')
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches
   const photos = []
+  const dossier = image.src.replace(/[^/]*$/, '')
+  const T = document.documentElement.lang === 'en' ? ['The sea is rising', 'High tide', 'Castle standing: ', '%'] : ['La mer monte', 'Pleine mer', 'Château debout à ', ' %']
   let pret = false
   let enVue = false
   let jouee = calme
@@ -17,12 +19,12 @@
 
   const montrer = (n) => {
     const [phase, reste, debout] = RELEVES[n - 1]
-    const texte = `${phase ? 'Pleine mer' : 'La mer monte'} ${Math.floor(reste / 60)}:${String(reste % 60).padStart(2, '0')}`
+    const texte = `${T[phase]} ${Math.floor(reste / 60)}:${String(reste % 60).padStart(2, '0')}`
     if (photos[n - 1]) image.src = photos[n - 1].src
-    releve.innerHTML = `<b>${texte}</b> Château debout à ${debout} %`
+    releve.innerHTML = `<b>${texte}</b> ${T[2]}${debout}${T[3]}`
     curseur.value = n
     curseur.style.setProperty('--part', `${((n - 1) / 22) * 100}%`)
-    curseur.setAttribute('aria-valuetext', `${texte}, château debout à ${debout} %`)
+    curseur.setAttribute('aria-valuetext', `${texte}, ${T[2].toLowerCase()}${debout}${T[3]}`)
   }
   const jouer = () => {
     if (jouee || !pret || !enVue) return
@@ -35,7 +37,7 @@
   const charger = async () => {
     await Promise.all(RELEVES.map(async (_, i) => {
       const p = new Image()
-      p.src = `img/maree/${String(i + 1).padStart(2, '0')}.webp`
+      p.src = `${dossier}${String(i + 1).padStart(2, '0')}.webp`
       await p.decode()
       photos[i] = p
     }))

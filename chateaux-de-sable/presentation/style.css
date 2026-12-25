@@ -1,0 +1,276 @@
+/* Châteaux de sable : le hors-série plage. Même famille que TOmag (Archivo condensée, bandeau de revue, fiche), autres encres. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --encre: #0f2f36;
+  --parasol: #c23616;
+  --lagon: #0c5f6b;
+  --large: #083e48;
+  --soleil: #ffcd3c;
+  --sable: #f1dcae;
+  --ecume: #d9f3f2;
+  --papier: #ffffff;
+  --gris: #48626a;
+  --filet: #cfdcdf;
+  --marge: clamp(18px, 4vw, 56px);
+  --saut: clamp(4rem, 9vw, 8rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--lagon) var(--papier);
+}
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: 1.1875rem/1.55 "Archivo", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--soleil); color: var(--encre); }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--parasol); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.cadre { width: min(100% - 2 * var(--marge), 1320px); margin-inline: auto; }
+
+.evitement {
+  position: absolute; left: var(--marge); top: -100px; z-index: 10;
+  background: var(--soleil); padding: 0.6em 1em; font-weight: 700;
+}
+.evitement:focus { top: 8px; }
+
+h1, h2 {
+  margin: 0;
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  word-spacing: 0.08em;
+}
+h2 { font-size: clamp(3.2rem, 8vw, 7rem); text-wrap: balance; }
+h3, .chapo, .bandeau, .une-bas p, .releve b { word-spacing: 0.08em; }
+h3 { margin: 0; font-stretch: 75%; font-weight: 900; font-size: 1.6rem; line-height: 1.1; }
+p { margin: 0; text-wrap: pretty; }
+
+/* ---------- Bandeau ---------- */
+.bandeau { background: var(--parasol); color: #fff; font-stretch: 75%; font-weight: 800; font-size: 0.95rem; }
+.bandeau .cadre { display: flex; align-items: center; gap: 1.5rem; min-height: 3rem; }
+.revue { font-stretch: 62%; font-weight: 900; font-size: 1.4rem; text-decoration: none; }
+.revue:hover { text-decoration: underline; }
+.folio { margin-left: auto; }
+
+/* ---------- La une : les tours passent devant le titre ---------- */
+.une { position: relative; container-type: inline-size; background: #a9dfe6; }
+.une img { width: 100%; }
+.une-tours { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.une h1 {
+  position: absolute; inset: 4.4cqw 0 auto;
+  text-align: center; white-space: nowrap;
+  font-size: 13cqw; line-height: 0.86; letter-spacing: -0.012em; word-spacing: 0.07em;
+  color: var(--parasol);
+}
+.une-bas {
+  position: absolute; right: 3.4cqw; bottom: 2.2cqw;
+  display: flex; align-items: center; gap: 2.4cqw;
+}
+.une-bas p { font-stretch: 68%; font-weight: 900; font-size: 2.9cqw; line-height: 1; }
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1.4rem;
+  background: var(--encre); color: #fff; text-decoration: none;
+  padding: 1rem 1.3rem; border-radius: 4px;
+  font-weight: 800; font-size: 1.3rem; line-height: 1.2;
+  transition: background-color 160ms ease-out, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bouton small { display: block; font-weight: 500; font-size: 0.92rem; margin-top: 0.2rem; }
+.bouton svg { flex: none; width: 1.7rem; height: 1.7rem; }
+.bouton:hover { background: var(--parasol); transform: translateY(-2px); }
+.bouton:active { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .une h1 span { display: inline-block; animation: lever 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .une h1 span + span { animation-delay: 110ms; }
+  @keyframes lever { from { transform: translateY(62%); } }
+}
+
+/* ---------- Édito ---------- */
+.page { padding-block: var(--saut); }
+.edito-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); gap: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.chapo { font-stretch: 82%; font-weight: 700; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.2; max-width: 34em; letter-spacing: -0.01em; }
+.colonnes { columns: 2 18rem; column-gap: 2.75rem; }
+.colonnes p + p { margin-top: 1em; }
+.edito .colonnes > p:first-child::first-letter {
+  float: left; font-stretch: 62%; font-weight: 900; font-size: 5.3em; line-height: 0.76;
+  padding: 0.06em 0.08em 0 0; color: var(--parasol);
+}
+/* La fiche est la serviette du jeu : ses rayures en tête et en pied. */
+.edito .colonnes { grid-column: 1; }
+.fiche { grid-area: 1 / 2 / 3; --raies: repeating-linear-gradient(90deg, var(--lagon) 0 2rem, #fff 2rem 4rem); background: var(--ecume); position: relative; padding: 3.4rem 1.5rem 3.2rem; }
+.fiche::before, .fiche::after { content: ""; position: absolute; inset: 0 0 auto; height: 1.6rem; background: var(--raies); }
+.fiche::after { inset: auto 0 0; }
+.fiche h2 { font-size: 2.2rem; }
+.fiche dl { margin-top: 1rem; }
+.fiche dt { font-stretch: 75%; font-weight: 800; font-size: 0.95rem; color: var(--lagon); margin-top: 0.75rem; }
+.fiche dd { line-height: 1.35; }
+
+/* ---------- Atlas des plages ---------- */
+.plages { padding-top: 0; }
+.tete { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
+.atlas { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(1rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.atlas li:nth-child(even) { margin-top: clamp(4rem, 11vw, 10rem); }
+.atlas a { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; text-decoration: none; }
+.atlas img { grid-column: 1 / -1; width: 100%; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.atlas a:hover img, .atlas a:focus-visible img { transform: translateY(-10px); }
+.atlas h3 {
+  grid-column: 1 / -1; font-stretch: 62%; text-transform: uppercase; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 0.86;
+  margin-top: -0.35em; position: relative; color: var(--ton);
+}
+.atlas li:nth-child(1) { --ton: #a8590a; }
+.atlas li:nth-child(2) { --ton: #0a7580; }
+.atlas li:nth-child(3) { --ton: #8f3f2a; }
+.atlas li:nth-child(4) { --ton: #125f9e; }
+.atlas p { margin-top: 0.8rem; max-width: 32ch; }
+.niveau { margin-top: 0.85rem; align-self: start; font-stretch: 75%; font-weight: 800; color: #fff; background: var(--ton); padding: 0.2em 0.65em; white-space: nowrap; }
+
+/* ---------- Défi ---------- */
+.defi { background: var(--large); color: #fff; padding-top: var(--saut); }
+.defi :focus-visible { outline-color: var(--soleil); }
+.defi-tete { display: grid; grid-template-columns: auto minmax(16rem, 30rem); justify-content: space-between; align-items: end; gap: 1.5rem 4rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.defi h2 { font-size: clamp(4rem, 12.5vw, 11.5rem); line-height: 0.82; color: var(--soleil); }
+.maree-image { position: relative; }
+.maree-image img { width: 100%; max-height: 88vh; object-fit: cover; object-position: 50% 55%; }
+.releve {
+  position: absolute; right: var(--marge); bottom: 1.5rem;
+  background: #fff; color: var(--encre); padding: 0.7rem 1.1rem; min-width: 14.5rem;
+  font-variant-numeric: tabular-nums; line-height: 1.35;
+}
+.releve b { display: block; font-stretch: 68%; font-weight: 900; font-size: 1.9rem; line-height: 1.05; }
+.maree-pied { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.25rem clamp(2rem, 5vw, 5rem); align-items: center; padding-block: 1.75rem; }
+.curseur { font-weight: 800; }
+.curseur span { display: block; }
+[hidden] { display: none !important; }
+input[type="range"] {
+  --part: 0%;
+  appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: grab;
+}
+input[type="range"]:active { cursor: grabbing; }
+input[type="range"]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #58d6d4 var(--part), #e9cc8f var(--part)); }
+input[type="range"]::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #58d6d4 var(--part), #e9cc8f var(--part)); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 2.2rem; height: 2.2rem; margin-top: calc(5px - 1.1rem); border-radius: 50%; border: 5px solid #fff; background: var(--parasol); }
+input[type="range"]::-moz-range-thumb { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 5px solid #fff; background: var(--parasol); }
+figcaption { font-size: 1rem; line-height: 1.45; }
+.maree figcaption { color: #cfeaec; }
+.etoiles { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2rem, 4vw, 3.5rem) var(--saut); }
+.etoiles h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); max-width: 9em; }
+.etoiles ul { display: grid; gap: 0.6rem; font-size: 1.3rem; line-height: 1.3; }
+.etoiles li { display: flex; align-items: center; gap: 0.8rem; }
+.etoiles svg { flex: none; width: 1.9rem; height: 1.9rem; color: var(--soleil); }
+.etoiles p { grid-column: 2; }
+
+/* ---------- Leçon ---------- */
+.lecon { background: var(--sable); padding-block: var(--saut); }
+.pieces { position: relative; margin-block: clamp(2rem, 4vw, 3.5rem); overflow: hidden; }
+.pieces img { width: 100%; }
+.pieces li {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, -50%);
+  background: #fff; padding: 0.15em 0.6em; font-stretch: 68%; font-weight: 900; font-size: clamp(0.95rem, 2.1vw, 1.9rem); line-height: 1.3;
+}
+.gestes { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2.5rem, 6vw, 6rem); }
+.gestes h3 { margin-bottom: 1rem; }
+.outils > div, .gestes tr { border-bottom: 1px solid #c9ab6b; }
+.outils > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding-block: 0.7rem; }
+.outils dt { font-weight: 800; }
+table { width: 100%; border-collapse: collapse; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.75rem 0.7rem 0; }
+thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+td:first-child { width: 36%; font-weight: 700; }
+kbd {
+  display: inline-block; min-width: 2em; text-align: center; font: inherit; font-weight: 700; font-size: 0.95rem; line-height: 1;
+  padding: 0.38em 0.5em 0.42em; background: #fff; border: 1px solid #b08f4c; border-bottom-width: 3px; border-radius: 4px;
+}
+.tactile { margin-top: 1rem; }
+
+/* ---------- Faune ---------- */
+.crabe { position: relative; background: #efd9a8; overflow: hidden; }
+.crabe img { width: 100%; height: min(88vh, 56vw); object-fit: cover; object-position: 50% 45%; }
+.crabe-texte { position: absolute; left: max(var(--marge), (100% - 1320px) / 2); top: 50%; transform: translateY(-50%); width: min(38%, 32rem); }
+.crabe-texte p { margin-top: 1.5rem; max-width: 27em; }
+.bestiaire { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1.5rem, 3vw, 2.75rem); padding-block: clamp(1.5rem, 3vw, 2.75rem) var(--saut); }
+.bestiaire img { width: 100%; height: 100%; object-fit: cover; }
+.bestiaire figure { display: grid; grid-template-rows: 1fr auto; gap: 0.75rem; min-height: 0; }
+.b-poissons { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+.b-mouettes { grid-column: 6 / span 7; }
+.b-mouettes img { aspect-ratio: 16 / 9; }
+.b-etoile { grid-column: 6 / span 3; }
+.b-libellule { grid-column: 9 / span 4; }
+.b-etoile img, .b-libellule img { height: clamp(11rem, 19vw, 17rem); }
+
+/* ---------- Casque ---------- */
+.casque { background: var(--soleil); overflow: hidden; }
+.casque-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: var(--saut); }
+.casque-texte > p { margin-top: 1.75rem; max-width: 32em; }
+.casque dl { margin-top: 1.5rem; display: grid; gap: 1.1rem; max-width: 32em; }
+.casque dt { font-weight: 800; font-size: 1.3rem; }
+.plateau { position: relative; isolation: isolate; }
+.plateau::before { content: ""; position: absolute; z-index: -1; inset: 27% -5% 1%; border-radius: 50%; background: #fff; box-shadow: 0 1.5rem 0 #dba417; }
+.plateau img { width: 100%; }
+.table figcaption { margin-top: 2.6rem; }
+
+/* ---------- Coulisses, fin, pied ---------- */
+.coulisses-grille { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+.coulisses .colonnes { columns: 2 20rem; column-gap: clamp(2rem, 5vw, 5rem); }
+.coulisses .colonnes p { break-inside: avoid; }
+.fin { background: var(--parasol); color: #fff; padding-block: var(--saut); }
+.fin h2 { font-size: clamp(3.6rem, 12vw, 11rem); }
+.fin p { font-size: 1.5rem; font-weight: 700; margin-block: 1.25rem 2rem; }
+.fin .bouton:hover { background: var(--large); }
+.fin :focus-visible { outline-color: var(--soleil); }
+.pied { background: var(--encre); color: #fff; padding-block: 2rem; }
+.pied .cadre, .pied nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; align-items: baseline; }
+.pied nav { margin-left: auto; font-size: 1rem; }
+.pied :focus-visible { outline-color: var(--soleil); }
+
+/* ---------- Écrans moyens et petits ---------- */
+@media (max-width: 1150px) { .une-bas p { display: none; } }
+@media (max-width: 1000px) {
+  .edito-grille, .tete, .defi-tete, .casque-grille, .gestes { grid-template-columns: minmax(0, 1fr); }
+  .fiche { grid-area: auto; max-width: 30rem; }
+}
+@media (max-width: 820px) {
+  body { font-size: 1.125rem; }
+  .une h1 { inset: 8cqw 0 auto; font-size: 24.6cqw; line-height: 0.82; }
+  .une h1 span { display: block; }
+  .une-bas { left: var(--marge); right: var(--marge); bottom: 6cqw; flex-direction: column; align-items: stretch; gap: 0; }
+  .une-bas p { display: none; }
+  .bandeau .cadre { gap: 1rem; font-size: 0.88rem; }
+  .atlas { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .atlas li:nth-child(even) { margin-top: 0; }
+  .maree-image img { aspect-ratio: 1; }
+  .releve { bottom: 0.8rem; }
+  .maree-pied, .etoiles { grid-template-columns: minmax(0, 1fr); }
+  .etoiles p { grid-column: 1; }
+  .pieces img { width: 100%; }
+  .crabe img { height: auto; aspect-ratio: 5 / 4; object-position: 86% 50%; }
+  .crabe-texte { position: static; transform: none; width: auto; padding: 0 var(--marge) 2.5rem; }
+  .bestiaire > figure { grid-column: 1 / -1; grid-row: auto; }
+  .bestiaire > .b-poissons img { aspect-ratio: 1; }
+  .b-etoile img, .b-libellule img { height: auto; aspect-ratio: 3 / 2; }
+  .pied nav { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

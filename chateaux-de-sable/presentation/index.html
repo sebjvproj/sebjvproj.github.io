@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Châteaux de sable, le jeu de plage qui se joue contre la marée</title>
+<meta name="description" content="Châteaux de sable : un jeu 3D gratuit dans le navigateur. Sculptez la plage, bâtissez un château et protégez son drapeau de la marée. Jouable au casque, en VR et en réalité augmentée.">
+<meta name="theme-color" content="#c23616">
+<link rel="canonical" href="https://sebjvproj.github.io/chateaux-de-sable/presentation/">
+<meta property="og:title" content="Châteaux de sable, le jeu de plage qui se joue contre la marée">
+<meta property="og:description" content="Sculptez la plage, bâtissez un château, protégez son drapeau. Gratuit, dans le navigateur, et au casque.">
+<meta property="og:image" content="https://sebjvproj.github.io/chateaux-de-sable/presentation/img/partage.jpg">
+<meta property="og:url" content="https://sebjvproj.github.io/chateaux-de-sable/presentation/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23a9dfe6'/%3E%3Cpath fill='%23d9a95c' d='M2 14V6h2v2h2V6h4v2h2V6h2v8z'/%3E%3Cpath fill='%23c23616' d='M8 1h4L10.5 2.5 12 4H9v2H8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evitement" href="#edito">Aller directement à l'article</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-droite" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 6 6.5.900-4.700 4.600 1.100 6.5L12 17.5l-5.800 3.100 1.100-6.5L2.600 9.5l6.5-.900z"/></symbol>
+</svg>
+
+<header class="bandeau">
+  <div class="cadre">
+    <a class="revue" href="/">sebjvproj</a>
+    <span>Le hors-série plage</span>
+    <span class="folio">Décembre 2026</span>
+  </div>
+</header>
+
+<main>
+  <section class="une" aria-labelledby="titre-jeu">
+    <picture class="une-photo">
+      <source media="(max-width: 820px)" srcset="img/couverture-mobile.webp" width="1080" height="1500">
+      <img src="img/couverture.webp" width="2400" height="1120" fetchpriority="high" alt="Un grand château de sable à quatre tours, les pieds dans une eau turquoise. Derrière lui, la plage, un parasol rouge et blanc, un seau et deux crabes.">
+    </picture>
+    <h1 id="titre-jeu"><span>Châteaux</span> <span>de sable</span></h1>
+    <picture class="une-tours" aria-hidden="true">
+      <source media="(max-width: 820px)" srcset="img/couverture-mobile-tours.webp" width="1080" height="720">
+      <img src="img/couverture-tours.webp" width="2400" height="420" alt="">
+    </picture>
+    <div class="une-bas">
+      <p>Bâtissez vite,<br>la mer remonte.</p>
+      <a class="bouton" href="/chateaux-de-sable/"><span>Jouer maintenant<small>Gratuit, rien à installer</small></span><svg aria-hidden="true"><use href="#i-droite"/></svg></a>
+    </div>
+  </section>
+
+  <section class="page edito" id="edito" aria-label="Présentation">
+    <div class="cadre edito-grille">
+      <p class="chapo">Un carré de plage, un seau, une pelle, et la mer qui revient. Châteaux de sable est un jeu 3D qui s'ouvre dans votre navigateur et ne vous demande qu'une chose : tenir tête à la marée.</p>
+      <div class="colonnes">
+        <p>Tout commence par un geste. Vous appuyez sur la plage, le sable monte sous le doigt. Vous creusez, il se creuse. Vous tassez une tour, elle durcit et tiendra mieux. Il n'y a pas de grille ni de briques à empiler : c'est une matière, avec ses pentes, ses éboulements et sa part mouillée qui s'assombrit au passage des vagues.</p>
+        <p>Puis l'eau arrive. Elle n'est pas un décor non plus. Elle contourne les murs, remplit les douves, s'engouffre par la porte que vous aviez oubliée et sape les tours par le pied. Une muraille trop fine finit par s'ouvrir, toujours là où vous l'aviez bâclée.</p>
+        <p>On peut jouer contre elle, en défendant un drapeau. On peut aussi la laisser aller et venir, figer la marée, déplacer trois coquillages et regarder passer le voilier. Les deux façons sont bonnes.</p>
+      </div>
+      <aside class="fiche" aria-labelledby="titre-fiche">
+        <h2 id="titre-fiche">Fiche technique</h2>
+        <dl>
+          <dt>Genre</dt><dd>Bac à sable, au sens propre</dd>
+          <dt>Joueurs</dt><dd>Un, et la mer</dd>
+          <dt>Écrans</dt><dd>Ordinateur, tablette, téléphone, casque</dd>
+          <dt>Partie</dt><dd>Quatre minutes environ en défi</dd>
+          <dt>Langue</dt><dd>Français</dd>
+          <dt>Prix</dt><dd>Gratuit, sans compte</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page plages" aria-labelledby="titre-plages">
+    <div class="cadre">
+      <div class="tete">
+        <h2 id="titre-plages">Quatre plages où poser sa serviette</h2>
+        <p>Chacune a son relief, sa houle et sa musique, improvisée pendant que vous jouez. Touchez une plage pour y aller.</p>
+      </div>
+      <ul class="atlas">
+        <li><a href="/chateaux-de-sable/?carte=plage">
+          <img src="img/plage.webp" width="1130" height="985" loading="lazy" alt="La Plage vue d'en haut : une bande de sable blond, un pin, et la mer devant.">
+          <h3>Plage</h3>
+          <p>Sable blond, pin penché, pente douce face au large. On voit venir la vague : c'est ici qu'on apprend.</p>
+          <span class="niveau">Défi facile</span></a></li>
+        <li><a href="/chateaux-de-sable/?carte=lagon">
+          <img src="img/lagon.webp" width="1130" height="985" loading="lazy" alt="Le Grand lagon vu d'en haut : sable presque blanc, palmiers et eau turquoise peu profonde.">
+          <h3>Grand lagon</h3>
+          <p>Sable de corail et eau turquoise, plate comme la main. La mer vient de loin, mais elle vient.</p>
+          <span class="niveau">Défi facile</span></a></li>
+        <li><a href="/chateaux-de-sable/?carte=crique">
+          <img src="img/crique.webp" width="1130" height="985" loading="lazy" alt="La Crique vue d'en haut : un bras de mer entre deux berges de sable rose et des rochers.">
+          <h3>Crique</h3>
+          <p>Un bras de mer qui entre dans les terres et se resserre. Moins de temps pour bâtir, plus de courant.</p>
+          <span class="niveau">Défi moyen</span></a></li>
+        <li><a href="/chateaux-de-sable/?carte=ile">
+          <img src="img/ile.webp" width="1130" height="985" loading="lazy" alt="L'Île vue d'en haut : un rond de sable doré et deux palmiers, entourés par la mer.">
+          <h3>Île</h3>
+          <p>De l'eau tout autour. Elle monte de partout à la fois, et il n'y a pas d'arrière où se replier.</p>
+          <span class="niveau">Défi difficile</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="defi" aria-labelledby="titre-defi">
+    <div class="cadre defi-tete">
+      <h2 id="titre-defi">La mer monte</h2>
+      <p>Un drapeau est planté dans le sable. Vous avez jusqu'à deux minutes trente pour l'entourer de murs, puis la marée se lève pendant quatre-vingts secondes et cogne trente secondes encore à pleine mer.</p>
+    </div>
+    <figure class="maree" data-maree>
+      <div class="maree-image">
+        <img src="img/maree/01.webp" width="1280" height="720" loading="lazy" alt="Un château à quatre tours entoure un drapeau rouge, au milieu d'une plage encore sèche.">
+        <output class="releve" hidden></output>
+      </div>
+      <div class="cadre maree-pied">
+        <label class="curseur" hidden><span>Faites monter la mer</span><input type="range" min="1" max="23" value="1" step="1"></label>
+        <figcaption>Une vraie partie, photographiée toutes les cinq secondes environ. Les remparts de devant ont fondu, le drapeau est resté sec.</figcaption>
+      </div>
+    </figure>
+    <div class="cadre etoiles">
+      <h3>Trois étoiles à décrocher</h3>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-etoile"/></svg>Le drapeau est toujours debout.</li>
+        <li><svg aria-hidden="true"><use href="#i-etoile"/></svg>Il est resté presque sec.</li>
+        <li><svg aria-hidden="true"><use href="#i-etoile"/></svg>Plus de la moitié du château a tenu.</li>
+      </ul>
+      <p>Et si la mer passe, une épingle rouge vous montre par où.</p>
+    </div>
+  </section>
+
+  <section class="lecon" aria-labelledby="titre-lecon">
+    <div class="cadre tete">
+      <h2 id="titre-lecon">La leçon de sable</h2>
+      <p>Huit pièces à démouler pour aller vite, quatre gestes pour tout le reste. Une pièce posée redevient du sable : on la creuse, on la lisse, on la raccorde à sa voisine.</p>
+    </div>
+    <figure class="pieces">
+      <img src="img/pieces.webp" width="1900" height="1150" loading="lazy" alt="Les huit pièces du jeu alignées sur le sable, sur deux rangs.">
+      <ol>
+        <li style="--x:26;--y:31">Tour</li><li style="--x:44;--y:31">Mur</li><li style="--x:63;--y:35">Rempart</li><li style="--x:81;--y:39.5">Donjon</li>
+        <li style="--x:21;--y:95">Angle</li><li style="--x:42;--y:90">Porte</li><li style="--x:64.5;--y:93">Butte</li><li style="--x:85;--y:90">Douve</li>
+      </ol>
+    </figure>
+    <div class="cadre gestes">
+      <div>
+        <h3>À mains nues</h3>
+        <dl class="outils">
+          <div><dt>Élever</dt><dd>Le sable monte tant que vous appuyez.</dd></div>
+          <div><dt>Creuser</dt><dd>Pour les douves, les fossés, un canal jusqu'à la mer.</dd></div>
+          <div><dt>Lisser</dt><dd>Adoucit les arêtes et les raccords.</dd></div>
+          <div><dt>Tasser</dt><dd>Durcit le sable. C'est le secret des murs qui tiennent.</dd></div>
+          <div><dt>Main</dt><dd>Ramasse un galet, un coquillage, le parasol, et le pose ailleurs.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Au clavier et à la souris</h3>
+        <table>
+          <thead><tr><th scope="col">Touche</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>1</kbd> à <kbd>4</kbd></td><td>Élever, creuser, lisser, tasser</td></tr>
+            <tr><td><kbd>5</kbd></td><td>Choisir une pièce</td></tr>
+            <tr><td><kbd>6</kbd></td><td>Prendre la main</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Tourner la pièce (avec <kbd>Maj</kbd>, plus finement)</td></tr>
+            <tr><td><kbd>+</kbd> <kbd>-</kbd></td><td>Changer la taille</td></tr>
+            <tr><td>Clic droit</td><td>Tourner autour de la plage</td></tr>
+            <tr><td>Molette</td><td>S'approcher, s'éloigner</td></tr>
+          </tbody>
+        </table>
+        <p class="tactile">Sur tablette et téléphone : un doigt sculpte, deux doigts tournent la vue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faune" aria-labelledby="titre-faune">
+    <div class="crabe">
+      <img src="img/crabe.webp" width="2000" height="1000" loading="lazy" alt="Un crabe rouge vu de face, les deux pinces levées.">
+      <div class="crabe-texte">
+        <h2 id="titre-faune">Ne touchez pas au crabe</h2>
+        <p>Enfin si, touchez-le. Il lève les pinces, vous toise, puis file se mettre à l'abri. Prenez l'outil Main : tout ce qui vit ici réagit quand on le touche.</p>
+      </div>
+    </div>
+    <div class="cadre bestiaire">
+      <figure class="b-poissons"><img src="img/poissons.webp" width="900" height="1200" loading="lazy" alt="Un poisson orange bondit hors de l'eau, au-dessus de son banc.">
+        <figcaption><b>Le poisson</b> bondit hors de l'eau. Le reste du banc fait comme si de rien n'était.</figcaption></figure>
+      <figure class="b-mouettes"><img src="img/mouettes.webp" width="1200" height="900" loading="lazy" alt="Une mouette plane au-dessus des palmiers, trois autres au loin.">
+        <figcaption><b>La mouette</b> crie, et on l'entend du côté où elle vole.</figcaption></figure>
+      <figure class="b-etoile"><img src="img/etoile.webp" width="1000" height="750" loading="lazy" alt="Une étoile de mer rose sous l'eau claire.">
+        <figcaption><b>L'étoile de mer</b> se replie sur elle-même, sans se presser.</figcaption></figure>
+      <figure class="b-libellule"><img src="img/libellule.webp" width="900" height="675" loading="lazy" alt="Une libellule bleue vole au-dessus des herbes de la plage.">
+        <figcaption><b>La libellule</b> part en zigzag. Laissez-la tranquille, elle ira se poser sur votre plus haute tour.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="casque" aria-labelledby="titre-casque">
+    <div class="cadre casque-grille">
+      <div class="casque-texte">
+        <h2 id="titre-casque">La mer sur la table du salon</h2>
+        <p>Ouvrez la même adresse dans le navigateur d'un casque compatible, comme le Meta Quest 3. Deux boutons de plus apparaissent.</p>
+        <dl>
+          <div><dt>Entrer en VR</dt><dd>La plage flotte devant vous, sous son ciel. Une manette sculpte, l'autre porte le panneau d'outils.</dd></div>
+          <div><dt>Poser sur ma table</dt><dd>En réalité augmentée, vous visez une vraie table et la plage s'y installe. Il ne reste plus qu'à en faire le tour.</dd></div>
+        </dl>
+      </div>
+      <figure class="table">
+        <div class="plateau"><img src="img/ile.webp" width="1130" height="985" loading="lazy" alt="L'île du jeu, posée comme une maquette sur un plateau de table."></div>
+        <figcaption>Vue d'artiste : l'île vient du jeu, la table est la nôtre. La vôtre ira très bien.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="page coulisses" aria-labelledby="titre-coulisses">
+    <div class="cadre coulisses-grille">
+      <h2 id="titre-coulisses">Sous le sable</h2>
+      <div class="colonnes">
+        <p>La mer du jeu est calculée, pas animée. Soixante fois par seconde, un petit simulateur met à jour la hauteur et la vitesse de l'eau dans les trente mille cases de la plage. La houle, le ressac et les remous derrière une tour en découlent tout seuls.</p>
+        <p>L'eau use ensuite le sable qu'elle touche, l'emporte et le dépose plus loin. Un mur s'affaisse parce que son pied est parti, et deux parties ne se terminent jamais par les mêmes ruines.</p>
+        <p>Les reflets, la lumière qui danse au fond et l'écume sont dessinés par votre carte graphique. La musique est improvisée au fil des vagues, avec des notes qui s'accordent toujours entre elles.</p>
+        <p>Le jeu a été « vibecodé » avec <a href="https://claude.ai">Claude</a>, l'assistant d'Anthropic. Il demande un navigateur récent avec WebGL 2, ce que presque tous proposent aujourd'hui.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" aria-labelledby="titre-fin">
+    <div class="cadre">
+      <h2 id="titre-fin">La marée est basse</h2>
+      <p>C'est le bon moment.</p>
+      <a class="bouton" href="/chateaux-de-sable/"><span>Prendre la pelle<small>Gratuit, dans le navigateur</small></span><svg aria-hidden="true"><use href="#i-droite"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <a class="revue" href="/">sebjvproj</a>
+    <nav aria-label="Autres projets">
+      <a href="/toproj/">TOmag, des jeux pour Thomson</a>
+      <a href="/retro-filter/">retro-filter</a>
+      <a href="/chateaux-de-sable/licences-tierces.txt">Licences tierces</a>
+    </nav>
+  </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>

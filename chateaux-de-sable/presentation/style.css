@@ -71,8 +71,6 @@ p { margin: 0; text-wrap: pretty; }
 .revue { font-stretch: 62%; font-weight: 900; font-size: 1.4rem; text-decoration: none; }
 .revue:hover { text-decoration: underline; }
 .folio { margin-left: auto; }
-.pieces small, .outils small { font-stretch: 100%; font-weight: 500; font-size: 0.72em; }
-.outils small { display: block; font-size: 0.85em; }
 
 /* ---------- La une : les tours passent devant le titre ---------- */
 .une { position: relative; container-type: inline-size; background: #a9dfe6; }
@@ -260,7 +258,6 @@ kbd {
   .bandeau .cadre { gap: 1rem; font-size: 0.88rem; }
   .folio { display: none; }
   .langue { margin-left: auto; }
-  .pieces small { display: none; }
   .atlas { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .atlas li:nth-child(even) { margin-top: 0; }
   .maree-image img { aspect-ratio: 1; }
